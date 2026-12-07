@@ -24,7 +24,7 @@ description: Use when administering Keycloak users, realms or themes.
 
 ## Pitfalls
 
-- A FreeMarker import of a template path that does not exist returns HTTP 500 on the sign-in page for every user. The container log shows `TemplateNotFoundException`. Remove the bad import, then re-test the page.
+- A FreeMarker import of a template path that does not exist returns HTTP 500 on the sign-in page for every user. The container log shows `TemplateNotFoundException`. Remove the bad import, then re-test the page. Inherit the stock look with `parent=keycloak` in `theme.properties` and do not import `common/keycloak.ftl` unless the server's theme folder is confirmed to contain it; a copied import path from another Keycloak version is the usual cause.
 - Copy theme files in as root (`docker exec -u 0` for `mkdir` or `mv`, then `chmod -R a+rX`). The Keycloak user cannot create folders in the theme root, and the failure is a permission error that looks like a missing file.
 - Keycloak caches theme stylesheets. An edit to an existing CSS file can keep serving the old copy after a restart. Put new rules in a newly named file, list it in `theme.properties` under `styles=`, and confirm the browser loads that file.
 - Judge a layout change from measurements, not from the page status. Check the card's left and right margins and the page's horizontal overflow at 390 px and 1280 px.
