@@ -27,7 +27,7 @@ Create PDFs from structured specs, build and fill AcroForm forms (with layout li
 - Merge, split, rotate, extract page subsets, watermark, stamp text/images at coordinates, bookmark, or compress PDFs.
 - Export pages as PNGs for visual review or for OCR hand-off; set/clear document metadata; add/extract file attachments.
 - Fill or flatten AcroForm forms; encrypt or decrypt with passwords.
-- NOT for scanned/image-only PDFs (use `references/ocr-extraction.md`) and NOT for pixel-perfect HTML-to-PDF rendering (use a headless browser).
+- NOT for scanned/image-only PDFs (use `references/ocr-extraction.md`). For HTML/CSS documents such as signable forms with a logo and tables, WeasyPrint works; see `references/signable-forms.md`. Pixel-perfect web layouts still need a headless browser.
 
 ## Prerequisites
 

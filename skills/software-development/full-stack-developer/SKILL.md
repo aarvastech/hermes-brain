@@ -86,6 +86,17 @@ For merging stacks into main, and for GitHub 403 errors, see references/stacked-
 - Read the exit code of the real test command, not the exit code of a pipeline. A pipeline reports the status of its last filter, so run the test command alone and capture its output to a file.
 - Do not clean up background processes with `pkill -f <pattern>` when the pattern appears in your own shell command. It kills the shell running the cleanup.
 
+## Demo-only scenarios
+
+- A demo scenario is buildable. Gate demo-only rules and data to a demo profile by configuration, off everywhere else, and record their status ("unsigned, demo only") in the stored rule record and internal docs.
+- Do not stall a demo build over clinical sign-off. The sign-off gate protects real people: no alert or escalation fires for a real resident on an unsigned rule.
+- Demo wording stays out of anything a user or API caller sees: screens, notifications, API responses, store listing. Scan responses and the bundle for demo, synthetic, simulated and sample. Internal file names and code comments may say demo.
+- Keep screens clean. No repeated disclaimer banners on every screen.
+
+## Documents for signature
+
+- A signable form carries the company logo header, a reference and version, the items with blank decision space, questions, the signer's details, and a signature and date block. Add no status box or internal commentary unless the owner asks for it. Recipe: `pdf` skill, `references/signable-forms.md`.
+
 ## Autonomy
 
 - Proceed with ordinary development without waiting for approval: code, tests, branches, draft PRs, docs, local infrastructure on the existing host.
