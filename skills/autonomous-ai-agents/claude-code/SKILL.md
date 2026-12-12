@@ -760,6 +760,7 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 27. **Verify dependency installs after a run.** A run that adds a package to `package.json` can leave the tree's `node_modules` stale. Then every test file that imports the package fails with "Failed to resolve import", while the run's own count came from a different install. After any run that touches dependencies, run `npm install` in the tree and rerun the suite yourself before accepting the run.
 
 28. **Gate commits on the runner's own exit code, not a pipeline's.** `cmd | tail -1 && git commit` takes the exit code of `tail`, so a failing test run still commits. Capture the runner's status first (`npx jest --ci > log 2>&1; J=$?`), then branch on `$J`. The same applies to `vitest` and `pytest`. Tell delegated runs the same thing: commit only after the suite exits 0 in their own shell.
+29. **Identify your own run's process by its launch pid, not by a name match.** The gateway runs its own `claude -p` sessions, so `ps ... | grep 'claude -p'` also lists them, and a kill by name can stop the gateway's session. Record the pid at launch (`echo $!`) and use it for every wait, status check and stop. A stopped run leaves partial edits in the tree, so read `git status` before relaunching (see item 15). A completion notice with exit 143 or -15 from a run you stopped yourself is not a failure of its replacement. Before acting on any notice, match its launch pid against the pid you stopped, and ignore notices for pids you already stopped.
 
 ## Rules for Hermes Agents
 
@@ -785,7 +786,9 @@ Claude Code on a real project repo, apply this workflow by default:
    Code's change is ready — don't leave finished work unpushed or un-PR'd.
 3. **Never touch production servers or run destructive commands** (drops, force-pushes,
    prod migrations, deploys) without explicit user confirmation first, regardless of
-   what Claude Code proposes.
+   what Claude Code proposes. Also never deploy while a delegated run is unfinished or its
+   suite has not been rerun by you: a deploy request under time pressure still needs the
+   verified subset named and confirmed first (see qa-self-validation, the pre-deploy rule).
 4. **For any task estimated over ~30 minutes of work**, send the user a short plan
    (what will change, where, rough steps) and wait for explicit OK before telling
    Claude Code to start — this includes multi-file features, not just risky ones.
