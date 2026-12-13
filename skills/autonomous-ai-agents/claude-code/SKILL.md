@@ -761,6 +761,7 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 
 28. **Gate commits on the runner's own exit code, not a pipeline's.** `cmd | tail -1 && git commit` takes the exit code of `tail`, so a failing test run still commits. Capture the runner's status first (`npx jest --ci > log 2>&1; J=$?`), then branch on `$J`. The same applies to `vitest` and `pytest`. Tell delegated runs the same thing: commit only after the suite exits 0 in their own shell.
 29. **Identify your own run's process by its launch pid, not by a name match.** The gateway runs its own `claude -p` sessions, so `ps ... | grep 'claude -p'` also lists them, and a kill by name can stop the gateway's session. Record the pid at launch (`echo $!`) and use it for every wait, status check and stop. A stopped run leaves partial edits in the tree, so read `git status` before relaunching (see item 15). A completion notice with exit 143 or -15 from a run you stopped yourself is not a failure of its replacement. Before acting on any notice, match its launch pid against the pid you stopped, and ignore notices for pids you already stopped.
+30. **A mid-run scope change means stop, edit the brief, relaunch.** Stop the run by its launch pid, edit the brief file (not the prompt string), check `git status` and `git branch --show-current` for partial edits (item 15 and 18), then relaunch from the same base. Do not let the old run keep going on the old scope.
 
 ## Rules for Hermes Agents
 
@@ -792,6 +793,7 @@ Claude Code on a real project repo, apply this workflow by default:
 4. **For any task estimated over ~30 minutes of work**, send the user a short plan
    (what will change, where, rough steps) and wait for explicit OK before telling
    Claude Code to start — this includes multi-file features, not just risky ones.
+   Estimate delegated work in agent and Claude Code time (build hours, test-run minutes, browser-check minutes), not in human developer days, unless the user asks for a human estimate. State the estimate as a range and say which steps are agent time.
 5. **On completion, report: what changed, the PR link, and what the user needs to
    test** — not a transcript of the Claude Code session. Before reporting, confirm the
    delegated run actually executed (non-empty `git diff`/`git status`, tests you ran
