@@ -37,15 +37,15 @@
     "created_by": null,
     "first_seen_at": null,
     "last_patched_at": "2026-12-13T14:51:35.853628+00:00",
-    "last_reused_patch_generation": 38,
-    "last_used_at": "2026-12-13T14:51:01.348816+00:00",
-    "last_viewed_at": "2026-12-13T14:51:01.329495+00:00",
+    "last_reused_patch_generation": 40,
+    "last_used_at": "2026-12-14T17:21:52.666724+00:00",
+    "last_viewed_at": "2026-12-14T17:21:52.650208+00:00",
     "patch_count": 40,
     "patch_generation": 40,
     "pinned": false,
     "state": "active",
-    "use_count": 43,
-    "view_count": 43
+    "use_count": 44,
+    "view_count": 44
   },
   "cybersecurity": {
     "archived_at": null,
@@ -309,15 +309,15 @@
     "created_by": "agent",
     "first_seen_at": null,
     "last_patched_at": "2026-12-13T14:51:36.934092+00:00",
-    "last_reused_patch_generation": 37,
-    "last_used_at": "2026-12-13T14:51:01.283676+00:00",
-    "last_viewed_at": "2026-12-13T14:51:01.276273+00:00",
+    "last_reused_patch_generation": 38,
+    "last_used_at": "2026-12-14T17:21:52.585647+00:00",
+    "last_viewed_at": "2026-12-14T17:21:52.567797+00:00",
     "patch_count": 38,
     "patch_generation": 38,
     "pinned": false,
     "state": "active",
-    "use_count": 28,
-    "view_count": 28
+    "use_count": 30,
+    "view_count": 30
   },
   "qa-self-validation": {
     "archived_at": null,
@@ -325,15 +325,15 @@
     "created_by": "agent",
     "first_seen_at": null,
     "last_patched_at": "2026-12-13T14:51:37.359588+00:00",
-    "last_reused_patch_generation": 58,
-    "last_used_at": "2026-12-13T14:51:01.392642+00:00",
-    "last_viewed_at": "2026-12-13T14:51:01.366598+00:00",
+    "last_reused_patch_generation": 59,
+    "last_used_at": "2026-12-14T17:21:52.714552+00:00",
+    "last_viewed_at": "2026-12-14T17:21:52.616654+00:00",
     "patch_count": 59,
     "patch_generation": 59,
     "pinned": false,
     "state": "active",
-    "use_count": 51,
-    "view_count": 51
+    "use_count": 53,
+    "view_count": 53
   },
   "solution-architect": {
     "archived_at": null,

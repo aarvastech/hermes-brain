@@ -6,7 +6,7 @@ Dinesh prefers action: build and report; ask only for production changes, purcha
 §
 Expects Hermes to keep working without pausing and run QA, UI/UX, Product and Domain checks on real API data before asking him to test; wants an appealing AARVAS-branded UI.
 §
-Every UI/feature passes Development, QA, UI/UX, Product, Domain checks (assistant does them on real data) before Dinesh is asked to test; code-level tests alone are rejected.
+Every UI/feature passes Development, QA, UI/UX, Product, Domain checks (assistant does them on real data) before Dinesh is asked to test; code-level tests alone are rejected. Estimates: agent and Claude Code time, not human effort. No country names in app text.
 §
 Ambiguous approvals (a bare 'Approved' before a merge or deploy): ask which exact actions they cover first. Keep messages short; for password steps give one command he runs himself.
 §
