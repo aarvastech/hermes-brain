@@ -11,7 +11,8 @@ Use this when a feature spans the database, the API, the web or mobile client, a
 
 ## Order of work
 
-0. **Trace the production read path first.** Before building a screen, confirm which store and API the screen will read in production, and confirm that store already receives the real events. A screen built on generated seed data cannot be connected to real events later without a rewrite. If the event pipeline already exists, reuse it and build the screen on top.
+0. **Read the whole brief before planning.** Read every section of the requirement document, in chunks until the end, and map each section and each end-to-end use case to a planned item. A plan written from the first few hundred lines silently drops later sections (dementia rules, AI vision, reporting); the owner then has to point them out.
+0a. **Trace the production read path first.** Before building a screen, confirm which store and API the screen will read in production, and confirm that store already receives the real events. A screen built on generated seed data cannot be connected to real events later without a rewrite. If the event pipeline already exists, reuse it and build the screen on top.
 1. **Data model first.** Write the schema change as a versioned migration with an upgrade test on the previous schema and on a fresh database.
 2. **Core logic next, with no HTTP.** Rules, state changes and access checks live in the service layer and are tested directly.
 3. **API route third.** Thin: parse input, call the service, map errors to stable codes, never return stack traces. Declare the roles for each route. Default deny.
@@ -57,6 +58,7 @@ For merging stacks into main, and for GitHub 403 errors, see references/stacked-
 - Client code must not decide access. The server decides; the client only hides what the server already refuses.
 - Give each concurrent run its own working tree (`git worktree add <dir> <branch>`). Two runs in one tree commit into each other's branch and leave half-applied edits.
 - Stacked branches: confirm the parent's latest head is an ancestor of the child before trusting the child's tests, and rerun the tests after every rebase.
+- A client PR that calls routes from an unmerged backend branch cannot work against main. Say so in the PR body and state the merge order (backend first, then client), and do not merge the client first.
 - A chained shell command stops at the first failure only if each step is joined with `&&`. A `;`-joined step after a failed `cd` or `checkout` runs in the wrong directory, so a later `npm install` or merge can act on the wrong branch. Use an absolute path or the tool's `workdir` parameter for each step that changes files.
 - Do not commit or switch branches in a checkout that holds someone else's uncommitted generated files. Clear them first, or use a fresh worktree.
 - Web and mobile clients of one product must call the same API prefix and contracts. Check route parity before building phone screens. A phone app that calls an older API shows different data from the web, which is hard to fix after both ship.
@@ -101,6 +103,8 @@ For merging stacks into main, and for GitHub 403 errors, see references/stacked-
 
 - Proceed with ordinary development without waiting for approval: code, tests, branches, draft PRs, docs, local infrastructure on the existing host.
 - Between reports, keep executing the queued items that need no approval. A message that only states status, with no tool call behind it, is idle. Ask only the one question that blocks the next item, and do that item while the question is open.
+- When the owner approves a multi-phase build, run the phases in one sequenced job with a stop-on-red gate, and read each phase's result before the next starts. Do not end a turn on a summary while queued phases remain; a stop is only allowed for an approval that blocks the next phase, a failing gate after one fix attempt, or the owner's explicit stop.
+- Estimate effort in agent and coding-agent time (runs, tests, browser passes), not in human-developer days, unless the owner asks for human effort.
 - A background-job notice reports that a job finished, not what it found. Open the result file and check its timestamp before reporting its outcome, and do not repeat an old result as new.
 - Stop and ask only for: purchases or new paid services, changes to production servers or live DNS, destructive operations on data, and account or credential changes (adding scopes, creating accounts, rotating secrets). Report the exact action needed and continue with everything else.
 

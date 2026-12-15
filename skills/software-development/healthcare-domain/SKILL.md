@@ -15,7 +15,7 @@ Use this for patient records, clinical workflows, emergency response, lab orders
 - **Encounter:** a visit, admission, home visit or teleconsult. Has a start, status changes and an end.
 - **Observation:** a vital sign or measurement with value, unit, time, device or source, and who recorded it. A sensor reading is an observation with source "device".
 - **Order and result:** a lab or imaging order has a status (ordered, collected, received, resulted, validated, released). A result is not released until validated. Critical results need an acknowledgement.
-- **Medication:** a prescription is an order from a registered clinician. Administration records who gave what, when. Changes need clinician authorisation.
+- **Medication:** a prescription is an order from a registered clinician. Administration records who gave what, when. Changes need clinician authorisation. A device event (a dispenser compartment opening, a pillbox lid, a reminder sent, a voice message played) is an observation, never an administration: the dose stays "awaiting staff confirmation" until a named staff member records it with their id and time. Schedule, reminder and device signals never set a dose to given or taken.
 - **Care plan:** goals, tasks, responsible role, due time, completion. Missed tasks escalate.
 - **Consent:** who may see what, for which purpose, until when, and who granted it. Revocation takes effect at read time.
 
