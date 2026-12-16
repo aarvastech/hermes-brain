@@ -13,6 +13,7 @@ description: Use when administering Keycloak users, realms or themes.
 3. Assign the app's realm roles with `add-roles -r <realm> --uusername <u> --rolename <role>`, then read them back with `get-roles -r <realm> --uusername <u>`. The account must list the app role, not only `default-roles-<realm>`. Before assigning a role, grep the code that reads realm roles (for example a `has_role` helper or a role map in another app on the same server) to confirm the role grants nothing it should not. Assign only roles the app's role map names, and only after the owner has approved the change, because it alters token claims for live accounts.
 4. Verify with `get users -r <realm> -q username=<u> --fields username,enabled,requiredActions`. An empty `requiredActions` list is expected for a password-less account.
 4. Change realm settings with `update realms/<realm> -s <key>=<value>`, and read the setting back.
+5. Create a realm role with `create roles -r <realm> -s name=<role> -s 'description=<text>'`. A new role grants nothing until an account is assigned it. To check that an account has a password without reading it, run `get users/<id>/credentials -r <realm>` and read only the `type` field.
 
 ## Procedure: login theme change
 

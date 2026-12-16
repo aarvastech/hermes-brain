@@ -48,6 +48,7 @@ For merging stacks into main, and for GitHub 403 errors, see references/stacked-
 3. Write any PR body to a file first, then pass `--body-file`. Inline shell quoting breaks on multi-line text with backticks and quotes.
 4. If `gh pr edit` fails with a Projects (classic) GraphQL error, update the body through the REST endpoint: `gh api -X PATCH repos/OWNER/REPO/pulls/<n> -F body=@<file>`.
 5. Confirm the PR head matches the pushed head with `gh pr view <n> --json headRefOid`.
+6. When a sibling PR lands on main and a second PR now reports a conflict, merge `origin/main` into the second branch rather than rebasing it. Resolve the conflicted files keeping both sides' intent (access rules from one, navigation or layout from the other), then rerun the full backend and web suites before merging. Two PRs that edit the same access or navigation code merge cleanly in git and still break tests, so the suite result is the check, not the merge result.
 
 ## Pitfalls
 
@@ -102,11 +103,24 @@ For merging stacks into main, and for GitHub 403 errors, see references/stacked-
 ## Autonomy
 
 - Proceed with ordinary development without waiting for approval: code, tests, branches, draft PRs, docs, local infrastructure on the existing host.
-- Between reports, keep executing the queued items that need no approval. A message that only states status, with no tool call behind it, is idle. Ask only the one question that blocks the next item, and do that item while the question is open.
+- While a job you started is still running, keep waiting on it and reading its result; do not end the turn to report status and stop. Between reports, keep executing the queued items that need no approval. A message that only states status, with no tool call behind it, is idle. Ask only the one question that blocks the next item, and do that item while the question is open.
 - When the owner approves a multi-phase build, run the phases in one sequenced job with a stop-on-red gate, and read each phase's result before the next starts. Do not end a turn on a summary while queued phases remain; a stop is only allowed for an approval that blocks the next phase, a failing gate after one fix attempt, or the owner's explicit stop.
 - Estimate effort in agent and coding-agent time (runs, tests, browser passes), not in human-developer days, unless the owner asks for human effort.
 - A background-job notice reports that a job finished, not what it found. Open the result file and check its timestamp before reporting its outcome, and do not repeat an old result as new.
 - Stop and ask only for: purchases or new paid services, changes to production servers or live DNS, destructive operations on data, and account or credential changes (adding scopes, creating accounts, rotating secrets). Report the exact action needed and continue with everything else.
+
+## Parity with an existing module
+
+- When the owner asks for a new module to look and behave like an existing one, reuse that module's page components and layout. Reuse, do not fork: a variant screen is the shared component with configuration. Copying the component creates two layouts that drift apart. Before reporting, compare both modules side by side at desktop and phone width; a shared style name alone is not parity.
+- Before building a hierarchy, map the owner's words to the structure the reference uses, and state the mapping. A level the reference's click path does not contain is removed from the path, not kept as a label, unless the owner says otherwise. The click path defines the hierarchy.
+- A shared or customer login mapped to an existing staff record shares that record's audit trail. Tell the owner before mapping, and offer a separate record if attribution matters.
+- Each value appears on one screen only. A parent screen (ward, block, household) carries its own facts and a row of small child tiles: name, slot, one status pill, one summary line. The child's detail (vitals, medicine, food, camera) lives on the child's own page. Repeating a child's readings on the parent page creates two copies of one value that drift apart and bury the parent's facts.
+- Keep child tiles small enough that a page of them scans in one glance. A tile that holds a full record is a page, not a tile; move the content to the child page and link the whole tile there.
+
+## Screen design review
+
+- Load the `impeccable` skill before critiquing, polishing or auditing any screen: it provides the critique, layout, polish and audit playbooks (`critique`, `layout`, `polish`, `audit`) and the anti-pattern list. Then load `mobile-ui-review` for the device check. Run the playbook against the rendered page at 1280px and 390px, not against the source code.
+- Apply the project's brief first: the owner's wording rules and the one-value-per-screen rule win over generic design advice. Report which design findings were applied and which were rejected, with the reason.
 
 ## Output format
 

@@ -48,6 +48,8 @@ Use this for a single-host deploy: a Vite/React static build, an API on localhos
 
 - After a deploy that changes a visible label or a role-dependent screen, sign in as each affected role on the public site through the real login form and read its header. A bundle grep confirms the string shipped, not that a signed-in role sees it.
 - A bare reply such as "Ok" or "Yes" after a multi-option question does not name the option. Ask which option it covers (build only, merge, or deploy) before any merge or live change. Approval for one step does not cover the next.
+- A deploy step blocked at an approval prompt has not run, and nothing after it ran. Read the live state first (the served bundle name, the API route count, which backup folders exist), then ask for approval of that one step. Do not re-run the whole chain blind, because it can swap the web folder twice.
+- When an API release and a web release change together, the public site is mixed between the two steps. Deploy both in one approved window, verify the API route count and the web bundle before reporting, and keep both rollback copies named.
 
 ## Decision
 

@@ -2212,4 +2212,5 @@ onboarding:
     profile_build_offered: true
     busy_input_prompt: true
 command_allowlist:
+  - recursive delete
   - script execution via -e/-c flag

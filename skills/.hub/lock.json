@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "installed": {
+    "impeccable": {
+      "source": "official",
+      "identifier": "official/creative/impeccable",
+      "trust_level": "trusted",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:25301b7eaeca7168",
+      "install_path": "creative/impeccable",
+      "files": [
+        "SKILL.md",
+        "reference/adapt.md",
+        "reference/adapt.native.md",
+        "reference/android.md",
+        "reference/animate.md",
+        "reference/audit.md",
+        "reference/audit.native.md",
+        "reference/bolder.md",
+        "reference/clarify.md",
+        "reference/colorize.md",
+        "reference/component-review.md",
+        "reference/craft-floor.md",
+        "reference/craft.md",
+        "reference/critique-rubric.md",
+        "reference/critique.md",
+        "reference/degraded/asset-producer.md",
+        "reference/degraded/documenter.md",
+        "reference/degraded/finish-reviewer.md",
+        "reference/degraded/manual-edit-applier.md",
+        "reference/degraded/motion-reviewer.md",
+        "reference/delight.md",
+        "reference/distill.md",
+        "reference/doctor.md",
+        "reference/document.md",
+        "reference/extract.md",
+        "reference/generate.md",
+        "reference/harden.md",
+        "reference/hooks.md",
+        "reference/init.md",
+        "reference/ios.md",
+        "reference/layout.md",
+        "reference/live-setup.md",
+        "reference/live.md",
+        "reference/mode-operate.md",
+        "reference/mode-persuade.md",
+        "reference/mode-read.md",
+        "reference/new-work-comp.md",
+        "reference/new-work-world.md",
+        "reference/new-work.md",
+        "reference/onboard.md",
+        "reference/operate.md",
+        "reference/optimize.md",
+        "reference/overdrive.md",
+        "reference/polish.md",
+        "reference/quieter.md",
+        "reference/region-map.md",
+        "reference/routing.md",
+        "reference/shape.md",
+        "reference/typeset.md",
+        "reference/visualize.md",
+        "scripts/VERSION",
+        "scripts/command-metadata.json",
+        "scripts/data/font-index-failures.json",
+        "scripts/data/font-index.json",
+        "scripts/engine-checksums.txt",
+        "scripts/impeccable",
+        "scripts/impeccable.cmd",
+        "scripts/live-browser-dom.js",
+        "scripts/live-browser-ignores.js",
+        "scripts/live-browser-session.js",
+        "scripts/live-browser.js",
+        "scripts/modern-screenshot.umd.js"
+      ],
+      "metadata": {
+        "source_url": "https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec/.hermes/skills/impeccable",
+        "source_revision": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+        "upstream_repo": "pbakaus/impeccable",
+        "upstream_path": ".hermes/skills/impeccable"
+      },
+      "scan_provenance": {
+        "bundle_hash": "sha256:25301b7eaeca716856a8ea166b7f5a4492f0f3fbb53dac0a1ecda0c992a98d6c",
+        "scanner_version": "skills-guard-v10",
+        "source": "official",
+        "source_url": "https://github.com/pbakaus/impeccable/tree/637e3adaa1adc72a38bbb80c82e1f200f239ceec/.hermes/skills/impeccable",
+        "verdict": "safe",
+        "trust_level": "builtin",
+        "findings": [
+          {
+            "pattern_id": "oversized_file",
+            "severity": "medium",
+            "category": "structural",
+            "file": "scripts/live-browser.js",
+            "line": 0,
+            "match": "556KB",
+            "description": "file is 556KB (limit: 256KB)"
+          },
+          {
+            "pattern_id": "oversized_file",
+            "severity": "medium",
+            "category": "structural",
+            "file": "scripts/data/font-index.json",
+            "line": 0,
+            "match": "1074KB",
+            "description": "file is 1074KB (limit: 256KB)"
+          },
+          {
+            "pattern_id": "too_many_files",
+            "severity": "medium",
+            "category": "structural",
+            "file": "(directory)",
+            "line": 0,
+            "match": "62 files",
+            "description": "skill has 62 files (limit: 50)"
+          },
+          {
+            "pattern_id": "hardcoded_ip_port",
+            "severity": "medium",
+            "category": "network",
+            "file": "reference/generate.md",
+            "line": 45,
+            "match": ".hermes/skills/impeccable/scripts/impeccable live-generate --target src/App.jsx --dev-url http://127.0.0.1:5173/ --se...",
+            "description": "hardcoded IP address with port"
+          },
+          {
+            "pattern_id": "other_agent_config_ref",
+            "severity": "low",
+            "category": "persistence",
+            "file": "reference/hooks.md",
+            "line": 10,
+            "match": "- **Claude Code**: project `.claude/settings.local.json` (shared `.claude/settings.json` honored in place) or user `$...",
+            "description": "references other agent configuration files (informational; only modification intent is scored)"
+          },
+          {
+            "pattern_id": "other_agent_config_ref",
+            "severity": "low",
+            "category": "persistence",
+            "file": "reference/hooks.md",
+            "line": 33,
+            "match": "| `reset` | Remove project config, dedup cache, Grok Build pending queue, and hook entries from every manifest `on` m...",
+            "description": "references other agent configuration files (informational; only modification intent is scored)"
+          },
+          {
+            "pattern_id": "js_char_code",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/live-browser.js",
+            "line": 8790,
+            "match": "binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));",
+            "description": "JavaScript character code construction (possible obfuscation)"
+          },
+          {
+            "pattern_id": "js_base64",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/live-browser.js",
+            "line": 8792,
+            "match": "return btoa(binary);",
+            "description": "JavaScript base64 encode/decode"
+          },
+          {
+            "pattern_id": "unicode_escape_chain",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/live-browser.js",
+            "line": 13866,
+            "match": "const probe = String(url).replace(/[\\u0000-\\u0020\\u007f]/g, '');",
+            "description": "chain of unicode escapes (possible obfuscation)"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 3963,
+            "match": "const res = await fetch('http://localhost:' + PORT + '/manual-edit-stash?token=' + encodeURIComponent(TOKEN), {",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 4075,
+            "match": "const res = await fetch('http://localhost:' + PORT + '/manual-edit-stash?token=' + encodeURIComponent(TOKEN), {",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 7469,
+            "match": "fetch('http://localhost:' + PORT + '/agent-target-result?token=' + TOKEN, {",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 7608,
+            "match": "return fetch('http://localhost:' + PORT + '/agent-target-claim?token=' + TOKEN, {",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 8141,
+            "match": "const doSend = () => fetch('http://localhost:' + PORT + '/events?token=' + encodeURIComponent(TOKEN), {",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 11995,
+            "match": "fetch('http://localhost:' + PORT + '/status?token=' + TOKEN, { cache: 'no-store' })",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "remote_fetch",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "scripts/live-browser.js",
+            "line": 12007,
+            "match": "fetch('http://localhost:' + PORT + '/status?token=' + TOKEN, { cache: 'no-store' })",
+            "description": "fetches remote resource at runtime"
+          },
+          {
+            "pattern_id": "js_char_code",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 1,
+            "match": "(function(y,v){typeof exports==\"object\"&&typeof module!=\"undefined\"?v(exports):typeof define==\"function\"&&define.amd?...",
+            "description": "JavaScript character code construction (possible obfuscation)"
+          },
+          {
+            "pattern_id": "js_char_code",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 14,
+            "match": "`}),s.appendChild(n.createTextNode(S))}i.timeEnd(\"clone node\"),yield m==null?void 0:m(g),u!==!1&&I(g)&&(i.time(\"embed...",
+            "description": "JavaScript character code construction (possible obfuscation)"
+          },
+          {
+            "pattern_id": "js_base64",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 1,
+            "match": "(function(y,v){typeof exports==\"object\"&&typeof module!=\"undefined\"?v(exports):typeof define==\"function\"&&define.amd?...",
+            "description": "JavaScript base64 encode/decode"
+          },
+          {
+            "pattern_id": "js_base64",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 14,
+            "match": "`}),s.appendChild(n.createTextNode(S))}i.timeEnd(\"clone node\"),yield m==null?void 0:m(g),u!==!1&&I(g)&&(i.time(\"embed...",
+            "description": "JavaScript base64 encode/decode"
+          },
+          {
+            "pattern_id": "unicode_escape_chain",
+            "severity": "medium",
+            "category": "obfuscation",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 1,
+            "match": "(function(y,v){typeof exports==\"object\"&&typeof module!=\"undefined\"?v(exports):typeof define==\"function\"&&define.amd?...",
+            "description": "chain of unicode escapes (possible obfuscation)"
+          },
+          {
+            "pattern_id": "backtick_subshell",
+            "severity": "medium",
+            "category": "execution",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 1,
+            "match": "(function(y,v){typeof exports==\"object\"&&typeof module!=\"undefined\"?v(exports):typeof define==\"function\"&&define.amd?...",
+            "description": "backtick string with command substitution"
+          },
+          {
+            "pattern_id": "backtick_subshell",
+            "severity": "medium",
+            "category": "execution",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 6,
+            "match": "`);return t.appendChild(r),t}function pt(e,t){let{width:r,height:n}=t;if(I(e)&&(!r||!n)){const i=e.getBoundingClientR...",
+            "description": "backtick string with command substitution"
+          },
+          {
+            "pattern_id": "backtick_subshell",
+            "severity": "medium",
+            "category": "execution",
+            "file": "scripts/modern-screenshot.umd.js",
+            "line": 7,
+            "match": "`);let b=o.get(E);b||(b=[],o.set(E,b)),b.push(`.${f[0]}${l}`)}kt.forEach(u),r&&Dt.forEach(u)}const Te=new Set([\"symbo...",
+            "description": "backtick string with command substitution"
+          }
+        ],
+        "rules": [
+          "backtick_subshell",
+          "hardcoded_ip_port",
+          "js_base64",
+          "js_char_code",
+          "other_agent_config_ref",
+          "oversized_file",
+          "remote_fetch",
+          "too_many_files",
+          "unicode_escape_chain"
+        ],
+        "scanned_at": "2026-12-16T08:51:23.655621+00:00",
+        "summary": "impeccable: safe — 24 finding(s) in execution, network, obfuscation, persistence, structural, supply_chain",
+        "fresh": false
+      },
+      "installed_at": "2026-12-16T08:52:25.653143+00:00",
+      "updated_at": "2026-12-16T08:52:25.653143+00:00"
+    }
+  }
+}
