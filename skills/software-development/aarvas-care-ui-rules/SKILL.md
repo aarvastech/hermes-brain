@@ -14,23 +14,43 @@ Apply these to every screen change in the AARVAS Care web app before asking the 
 3. A ward with two or more residents shows one small tile per resident. Each tile shows: name, bed, status pill, activity and fall risk, last check-in, doses taken and missed, checklist items missed, camera on or off. Tapping the tile opens that resident's person page.
 4. The ward page shows ward information only: ward name, block, status, occupancy, staff, open alerts count, visits due. No vitals, medicine, food or camera detail on the ward page.
 5. Each fact appears once on a page. The same value repeated in the header and in a tile counts as a defect.
-6. Tile size: when the owner asks for a smaller tile and more detail together, the two conflict. Build the detail, report the final size, and let the owner choose.
+6. Tile size: when the owner asks for a smaller tile and more detail together, the two conflict. Build the detail, report the final size, and let the owner choose. A half-width tile cannot carry the full fact list on one row: stack the status pill and the facts in two rows rather than dropping fields.
 
 ## Data rules
 
 7. A sensor or dispenser event is never shown as taken. Status reads as awaiting staff confirmation until a staff member records the dose with an id and a time.
-8. Missing data shows as "—" or an explicit label ("not recorded", "No round logged today"). Never show a normal-looking value for missing data.
+8. Missing data shows as "—" or an explicit label ("not recorded", "No round logged today"). Never show a normal-looking value for missing data. A dash is acceptable only when the source genuinely has no record; before accepting one, check that the seed writes the record the screen reads, and seed it if it does not.
 9. Camera: never in a bathroom or toilet. In a bedroom only with recorded consent. Without consent the card shows "Camera off" and no camera events.
-10. Access is per role: manager sees all; nurse and caretaker see allocated wards; doctor and physiotherapist see allocated residents; specialist consultant sees residents who authorised them or are assigned; family sees only their own resident.
+10. Access is per role: manager sees all; nurse and caretaker see allocated wards; doctor and physiotherapist see allocated residents; specialist consultant sees residents who authorised them or are assigned; family sees only their own resident. A facility manager creates and edits staff only inside the facility's own blocks, units and wards; staff set by the rota are read-only there. Creating a staff record never creates a sign-in account.
 
 ## Wording rules
 
 11. No screen text may say demo, simulated, simulation, synthetic, sample, test or live, and no country or jurisdiction name. Keep the source-scan test that enforces this.
 12. Clinical thresholds carry "not yet clinically validated" until a qualified physician signs off.
+13. Demo data must read as one real day at the hour the owner views it: times, doses, rounds, checklists, staff on shift and alert statuses all agree. See references/demo-seed-realism.md before editing any seed.
+14. The admit form appears only when a bed is free. With no free bed, show "No free bed. Discharge a resident or free a bed first." and hide the form. A form that cannot succeed must not be shown.
+
+## Records and onboarding rules
+
+- A count on a stat strip (staff on shift, visits today, beds occupied) includes the configured roster and scheduled records, not only people who have signed in. A zero at the owner's demo hour is a defect.
+- Every value on a profile or record shows its source: Provided, Verified (verifier, date, method), Pending verification, or Not recorded. Never show a verified or clinical value without a recorded verifier.
+- Registration never implies consent. Consent is a separate record per type, with the person giving it, its scope and its date.
+- A family contact does not gain clinical record access. Access follows the consent record and the role.
+- No baseline, diagnosis, dose or credential is filled in to make a screen look complete. A medication list is not proof of administration; the administration record is.
+- Caregiver observations about dementia are kept apart from clinical assessments and never change a diagnosis or a severity level.
+
+## Reporting to the owner
+
+- Lead with the verified result, the count once, and one screenshot path. Skip the process narrative.
+- Before naming who holds an assignment or quoting any value (an assistant, a bed, a count), read it from the seed or the record and cite the file. Do not answer from memory; the owner has caught guessed names.
+- Ask one decision per message, with the options numbered. Never end a turn with a status-only summary while a job is still running.
+- When the owner asks for a screen "asap", send the screenshot first and the detail after.
+- Before a production deploy, ask one message with numbered options naming the PR or branch and the parts (API, web or both). "Deploy asap" alone does not name the action; do not guess it.
+- Creating a real record on production (a staff member, a resident, an admission) needs a yes that names that record. Run the read-only checks first, and report the created record's name and where to deactivate it.
 
 ## Review before asking the owner to test
 
-Run these lenses in order. Report each one with its result.
+Run these lenses in order. Report each one with its result. Run targeted tests during the build and the full backend suite once before each deploy, not per commit (see qa-self-validation).
 
 - Development: the suite passes (backend and web), type check clean.
 - QA: a browser walk per role at 1280px and 390px. Check sideways overflow as a number, "undefined" text, banned words, and dashes per screen. Use dev-bypass identities only.
