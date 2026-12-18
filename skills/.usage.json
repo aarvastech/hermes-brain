@@ -1,19 +1,35 @@
 {
+  "aarvas-care-release": {
+    "archived_at": null,
+    "created_at": "2026-12-18T02:45:56.927965+00:00",
+    "created_by": "agent",
+    "first_seen_at": null,
+    "last_patched_at": "2026-12-18T07:23:34.843912+00:00",
+    "last_reused_patch_generation": 7,
+    "last_used_at": "2026-12-18T07:23:48.816555+00:00",
+    "last_viewed_at": "2026-12-18T07:23:48.792832+00:00",
+    "patch_count": 7,
+    "patch_generation": 7,
+    "pinned": false,
+    "state": "active",
+    "use_count": 5,
+    "view_count": 5
+  },
   "aarvas-care-ui-rules": {
     "archived_at": null,
     "created_at": "2026-12-16T15:55:50.795979+00:00",
     "created_by": "agent",
     "first_seen_at": null,
-    "last_patched_at": "2026-12-17T14:43:34.043122+00:00",
-    "last_reused_patch_generation": 7,
-    "last_used_at": "2026-12-17T14:42:31.357907+00:00",
-    "last_viewed_at": "2026-12-17T14:42:31.207858+00:00",
-    "patch_count": 11,
-    "patch_generation": 11,
+    "last_patched_at": "2026-12-18T07:23:35.429905+00:00",
+    "last_reused_patch_generation": 13,
+    "last_used_at": "2026-12-18T07:23:08.142812+00:00",
+    "last_viewed_at": "2026-12-18T07:23:08.080548+00:00",
+    "patch_count": 16,
+    "patch_generation": 16,
     "pinned": false,
     "state": "active",
-    "use_count": 4,
-    "view_count": 4
+    "use_count": 8,
+    "view_count": 8
   },
   "ai-feature-rollout": {
     "archived_at": "2026-12-14T21:16:36.330917+00:00",
@@ -54,14 +70,14 @@
     "first_seen_at": null,
     "last_patched_at": "2026-12-16T15:55:35.007245+00:00",
     "last_reused_patch_generation": 45,
-    "last_used_at": "2026-12-17T14:42:31.383633+00:00",
-    "last_viewed_at": "2026-12-17T14:42:31.348852+00:00",
+    "last_used_at": "2026-12-18T07:22:46.471570+00:00",
+    "last_viewed_at": "2026-12-18T07:22:46.452228+00:00",
     "patch_count": 45,
     "patch_generation": 45,
     "pinned": false,
     "state": "active",
-    "use_count": 57,
-    "view_count": 57
+    "use_count": 58,
+    "view_count": 58
   },
   "cybersecurity": {
     "archived_at": null,

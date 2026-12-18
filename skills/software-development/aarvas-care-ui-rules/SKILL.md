@@ -25,7 +25,7 @@ Apply these to every screen change in the AARVAS Care web app before asking the 
 
 ## Wording rules
 
-11. No screen text may say demo, simulated, simulation, synthetic, sample, test or live, and no country or jurisdiction name. Keep the source-scan test that enforces this.
+11. No screen text may say demo, simulated, simulation, synthetic, sample, test or live, and no country or jurisdiction name. This covers the header, the account display name and the menu, not only page body text: a body-only scan passes while the header still shows a demo label. Keep the source-scan test that enforces this and extend it to the header and nav.
 12. Clinical thresholds carry "not yet clinically validated" until a qualified physician signs off.
 13. Demo data must read as one real day at the hour the owner views it: times, doses, rounds, checklists, staff on shift and alert statuses all agree. See references/demo-seed-realism.md before editing any seed.
 14. The admit form appears only when a bed is free. With no free bed, show "No free bed. Discharge a resident or free a bed first." and hide the form. A form that cannot succeed must not be shown.
@@ -38,6 +38,17 @@ Apply these to every screen change in the AARVAS Care web app before asking the 
 - A family contact does not gain clinical record access. Access follows the consent record and the role.
 - No baseline, diagnosis, dose or credential is filled in to make a screen look complete. A medication list is not proof of administration; the administration record is.
 - Caregiver observations about dementia are kept apart from clinical assessments and never change a diagnosis or a severity level.
+
+## Navigation and discoverability
+
+- Every new screen must be reachable from the menu in at most two taps. A page linked only from a button on another page is not shipped, even if its URL works. Check it by clicking from the menu, not by typing the URL.
+- QA walks start from the menu for each role. A walk that opens routes by URL can pass while the owner cannot find the feature.
+- Group menu items into labelled sections (for example Home, Residents, Care, Staff and admin, Reports). A flat list of about ten or more items wraps over several rows on a phone. On a phone, show one menu control that opens the grouped menu.
+- Hide an item the role cannot use, and hide the whole group when it becomes empty. Keep the same permission the API enforces.
+- Check findability from the menu for every role that owns the feature, before reporting. A page reachable only through a button on another page counts as missing, even when its URL works (the staff hiring form was missed this way).
+- One creation path per record type. When a full form replaces a small one, remove the small form from every screen that linked to it, and point those links at the full form.
+- A profile's "existing sign-in" link records a link to an account that already exists. It never creates an account, and the picker offers only accounts already in the profile mapping.
+- Display names of demo accounts come from the seed data. Change the seed name, not a string in the UI.
 
 ## Reporting to the owner
 
@@ -55,6 +66,8 @@ Run these lenses in order. Report each one with its result. Run targeted tests d
 - Development: the suite passes (backend and web), type check clean.
 - QA: a browser walk per role at 1280px and 390px. Check sideways overflow as a number, "undefined" text, banned words, and dashes per screen. Use dev-bypass identities only.
 - UI/UX: critique, layout and polish with the impeccable skill (installed under creative/impeccable). Its command launcher may need `chmod +x` and an engine download, which needs owner approval first; without it, read the skill's references and review by hand.
+  - The UI/UX lens covers menu organisation, not only overflow: count the items per section and per row at 390 px, check the grouping, and check findability (two taps from the menu). An overflow of 0 px and a clean wording scan can still leave a menu that the owner calls unorganised.
+  - Do not report the UI/UX lens as passed while an owner screenshot from the same build shows the problem.
 - Product: does the screen do what the owner asked, with nothing extra.
 - Domain: does the care workflow hold (who sees what, what counts as taken, what an alert means).
 

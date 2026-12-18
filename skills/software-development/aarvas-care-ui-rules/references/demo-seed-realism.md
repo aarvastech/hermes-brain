@@ -5,6 +5,8 @@ Use before editing any demo profile or seed row, and before judging a facility s
 ## Clock
 - Pin the demo clock for every browser walk over a time-dependent screen (set the demo-clock variable to the hour the screen should show). A walk at night shows empty states: no dose due, no round logged, zero steps. Those pass the checks and say nothing about the daytime screen.
 - Walk at a daytime hour and read the screenshot. Backend tests at fixed times do not replace the walk.
+- Rounds and records seeded at API start are written only for times that are already past on the pinned clock. A clock set before a resident's first round leaves that tile with no check-in: pin the clock after the first round, or seed the round for an earlier time.
+- A fixed clock is for the walk only. Remove it before handing the environment back, so the next session starts on real time.
 
 ## Times
 - Every event on one resident's day is in order: activity and steps accumulate through the day, rounds and checklists fall between them.
