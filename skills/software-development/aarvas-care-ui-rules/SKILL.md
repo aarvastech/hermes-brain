@@ -29,6 +29,7 @@ Apply these to every screen change in the AARVAS Care web app before asking the 
 12. Clinical thresholds carry "not yet clinically validated" until a qualified physician signs off.
 13. Demo data must read as one real day at the hour the owner views it: times, doses, rounds, checklists, staff on shift and alert statuses all agree. See references/demo-seed-realism.md before editing any seed.
 14. The admit form appears only when a bed is free. With no free bed, show "No free bed. Discharge a resident or free a bed first." and hide the form. A form that cannot succeed must not be shown.
+15. Pilot and production run the same build and the same profile, and start with no people. Seeded sample residents, staff, alerts or vitals never reach a production host. People enter through the app's onboarding and consent flow.
 
 ## Records and onboarding rules
 

@@ -13,6 +13,8 @@ During a build, run only focused tests (`-k <area>` on the changed files). The f
 
 1. Backend, in the PR's worktree: `PYTHONPATH=. timeout 3600 .venv-linux/bin/python -m pytest tests/coordination tests/private_feed -q -p no:cacheprovider`. Takes 25-43 min. Use a 3600 s timeout; a 2600 s timeout returned exit 124 on a passing run. Check the exit code, not just the summary line.
 2. Web: in presentation/web, `npx vitest run` then `npx tsc --noEmit`.
+   - Run both yourself on the final commit. A worker's report of "type check clean" has been wrong, and a single unused variable in a test file fails `tsc` even when every test passes.
+   - A worktree created with `git worktree add` has no `node_modules`. Run the web commands from a checkout that has them installed, or install in the worktree first.
 3. If one web test fails on timing (for example a dashboard spinner timeout), run that file alone. If it passes, rerun the full web suite once. Merge only on a clean full run.
    - A render test that reads `document.body` text before loading ends can scan a half-rendered page. The failure reads `expected <div class="spinner"> to be null`. Fix it in the test: `waitFor` the spinner to be gone before reading the page. Never loosen the banned-word list to get green.
    - A test-only fix on the PR branch needs a commit and push before the merge, and a full web rerun. The backend gate can be skipped only when no backend file changed.
@@ -41,3 +43,7 @@ Restore the backed-up dist folder and run-api.sh, then restart the API and Caddy
 - Before reporting a deploy, click each new screen from the live menu as the role that owns it, at phone width. A feature that loads by URL but has no menu entry passes URL-based walks and still looks missing to the owner.
 - Live-site checks that read or act through the page's API, and the recipes for filling React forms in Playwright, are in references/live-verification.md.
 - Before reporting a build as done, check its own result file and its PR. A brief written but never launched looks identical to a finished run until `ps` and the result file are checked.
+- Install steps do not depend on DNS records or user accounts. Start them when the owner asks to install; block only the TLS and sign-in steps on the records they need. Waiting on a record that the install does not use stalls the work for no gain.
+- A server command that needs an approval prompt blocks until the owner answers, and an unanswered prompt times out after about five minutes. Do not retry it. Batch the privileged steps into one command the owner can approve by name, and state what it changes.
+- A new production host has its own install order, Keycloak 24 settings and localhost-binding rules: see references/new-host-install.md.
+- One build and one profile per deployment. Pilot and production are the same app; do not create a separate pilot profile or build. The only difference between hosts is the data entered after install, so a production host starts with an empty state.
