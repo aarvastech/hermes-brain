@@ -20,6 +20,7 @@ During a build, run only focused tests (`-k <area>` on the changed files). The f
    - A test-only fix on the PR branch needs a commit and push before the merge, and a full web rerun. The backend gate can be skipped only when no backend file changed.
    - The flake moved between files on two consecutive full runs. Fix every render-and-scan test that reads text, not just the one that failed.
 4. Root `tests/` files (test_rules, test_unit_status, test_notify and similar) already fail on main. Do not count them as a regression, but say so in the report.
+5. The mobile app has its own gate: in presentation/aarvas-mobile, `npx tsc --noEmit` and `npx jest` (about 491 tests in 19 suites). Run both on the final commit when a mobile file changed.
 
 ## Merge
 - `gh pr ready N && gh pr merge N --merge --subject "Merge PR #N: ..."`. Check `gh pr view N --json mergeable` first. Then `git fetch` and confirm the commit is on origin/main.

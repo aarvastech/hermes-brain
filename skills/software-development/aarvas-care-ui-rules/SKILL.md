@@ -15,6 +15,7 @@ Apply these to every screen change in the AARVAS Care web app before asking the 
 4. The ward page shows ward information only: ward name, block, status, occupancy, staff, open alerts count, visits due. No vitals, medicine, food or camera detail on the ward page.
 5. Each fact appears once on a page. The same value repeated in the header and in a tile counts as a defect.
 6. Tile size: when the owner asks for a smaller tile and more detail together, the two conflict. Build the detail, report the final size, and let the owner choose. A half-width tile cannot carry the full fact list on one row: stack the status pill and the facts in two rows rather than dropping fields.
+6a. Multi-step wizards: at 390 px the step indicator must wrap onto a second line or scroll with a visible edge. A horizontal bar that clips its third step reads to the owner as a missing step.
 
 ## Data rules
 
