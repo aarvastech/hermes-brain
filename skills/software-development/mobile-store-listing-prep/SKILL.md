@@ -41,6 +41,20 @@ An Expo app is about to be registered in App Store Connect or Google Play Consol
 - **Account deletion is required when the app has accounts.** Both stores reject a build with no in-app way to start deletion. Confirm the control exists in the build before any submission.
 - **Apple access: use an App Store Connect API key with the App Manager role,** saved as a 600-mode key file. The owner creates it. Do not take the owner's Apple ID password, and do not create the app record or invites under the owner's name.
 
+## Play Console form answers (from screenshots)
+When the owner sends a Play Console screenshot and asks what to answer, reply with the answer only, in short lines, per question. Do not explain the process unless asked.
+- **Answer for the build that will be reviewed, not the roadmap.** Tick a sign-in method, a data type, or a health feature only if the reviewer can find it in that build. A planned feature is ticked when it ships, through an update to the form.
+- **Account creation.** If the app offers Username and password, Play requires an in-app or web account-deletion URL. Publish that page before submitting. Include a reviewer login only when the reviewer can reach every feature the form claims, and confirm that by signing in before the access box is ticked.
+- **Terms of Service URL.** It must be a public HTTPS page with no login, reachable from every country Play lists. The privacy policy and terms are separate documents.
+- **Data safety.** Tick the data types the app actually stores (identity, contact, health, activity, photos where face enrolment uses the phone). Leave financial and unrelated personal fields unticked when the app does not collect them.
+- **Health apps declaration.** Tick only the health features that exist. Do not tick 'My app does not have any health features' when the app has any.
+- **Category and tags.** Play takes one category. Tags are optional. Choose the category that matches the app's primary purpose.
+- **Ads and marketing.** Answer 'No' to external marketing when no campaigns run outside the store. Update the answer before the first campaign.
+
+## Publishing legal pages
+- Publish a draft legal page only with the review placeholders kept visible, or with the owner's written approval of each unverified statement. Removing the placeholders silently makes unverified claims (for example, governing law or liability limits) look approved.
+- Do not fill in an address, postcode or registered entity name from memory. Take it from the published company page or the owner, and say which source you used.
+
 ## Output format
 - Identifiers table (app, display name, slug, scheme, bundle ID, package, owner decision status)
 - Files changed and the grep result for old values

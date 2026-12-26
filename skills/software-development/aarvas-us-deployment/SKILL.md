@@ -33,6 +33,9 @@ version: 1.0.0
 4. Web: build with VITE_KEYCLOAK_URL=https://auth.aarvascare.com VITE_KEYCLOAK_REALM=aarvas-care VITE_KEYCLOAK_CLIENT_ID=aarvas-care-web VITE_API_BASE=/api. Unpack to /opt/aarvas/web, docker restart aarvas-caddy.
 5. Live: usa app 200, /api no-token 401, auth realm 200.
 
+## Outbound email (Titan SMTP)
+See references/smtp-titan.md. Keep SMTP credentials in a root-only env file and test with a single login check before any account is created that depends on sending mail.
+
 ## Pitfalls
 - A profile list that is empty must be allowed by the loader (fixed in PR #74). A rejected profile makes the API restart in a loop; check journalctl first.
 - Keycloak 24 rejects the --optimized flag. Use plain start with KC_PROXY=edge.
@@ -42,5 +45,7 @@ version: 1.0.0
 - Tool timeouts: long SSH jobs run as background processes with notify_on_complete.
 - Creating a Keycloak user gives no app access. The API maps a sign-in name to a staff record through the profile's sign_in_names. A user with no mapping is refused at sign-in, so a reviewer or staff account needs both the Keycloak user and the mapping, and the mapping is a profile change followed by a redeploy.
 - Never set the admin or database password in a command's visible text; generate it on the server and write it to a root-only file (umask 077) that the owner reads on the server.
+- Static pages (terms, delete-account, privacy) under /opt/aarvas/web are not served by a plain path. Caddy's catch-all `try_files {path} /index.html` returns the web app for a path without a matching file. Add an explicit `handle /<path>` block with `rewrite * /<path>/index.html` and `file_server` before the `/api/*` handle. Back up the Caddyfile first, run `caddy validate` in the container, then `caddy reload` (not restart), and check the path returns the page's own title.
+- Never paste a private SSH key into chat. If one is shared, treat it as exposed, create a new key for the server (`ssh-keygen -t ed25519 -f ~/.ssh/<name>`), and send only the .pub line. Append the new public key to root's authorized_keys rather than overwriting that file.
 - Do not start a server or Expo process with nohup or disown inside the terminal tool; the tool rejects the wrapper. Use background=true with notify_on_complete.
 - Do not use pkill -f with a pattern that appears in your own command line; it kills the shell running it (exit -15). Kill by PID from ss or ps.
