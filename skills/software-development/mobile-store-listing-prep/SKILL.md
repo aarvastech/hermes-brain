@@ -16,11 +16,13 @@ An Expo app is about to be registered in App Store Connect or Google Play Consol
 
 ## Always-on rules
 - **Product names are brand names.** App-facing names, slugs and URL schemes use the company's product name from its brand material (for example "AARVAS Care"), never an internal project or codename. Internal module names may stay, but nothing a user or store reviewer sees may use them.
-- **Bundle identifiers are permanent once published.** Apple and Google treat a changed identifier as a new app. Get the owner's explicit decision before setting or changing one, and record it in the decision log.
+- **Bundle identifiers are permanent once published.** Apple and Google treat a changed identifier as a new app. Get the owner's explicit decision before setting or changing one, and record it in the decision log. Compare the identifier in each store record with the one in app config before any upload: Apple cannot rename a bundle ID, so a mismatch means creating a new App ID and app record, and the old one stays unused.
 - **Check that the scheme matches.** The URL scheme in `app.json` and the hardcoded scheme in app code and the auth redirect must be identical. A mismatch breaks sign-in only on the device, which tests on a simulator may not catch.
 - **Identity-provider redirect URIs must allow the new scheme.** Add the scheme to the sign-in client on the identity server before the app is tested on a device. This is a server change and needs approval.
 - **Store claims match the build.** Any feature shown as live must work in the build. Demo-only or simulated features stay out of the store build (gated off by configuration), and the listing claims no integration that is not live. Do not put demo or synthetic labels on screens or in listing text; keep such notes in internal docs only.
 - **Never enter, paste or commit store credentials.** The owner signs in to Expo, Apple and Play, creates the signing material, and uploads. Hermes prepares checklists and text only.
+- **Secret files live in the agent's private secrets folder (mode 600), never in the repo, GitHub or chat.** The owner copies the file to the host, and the agent confirms it is present and parses. See references/store-api-checks.md.
+- **Both platforms use the same identifier unless the owner says otherwise.** Apple and Play each treat a changed identifier as a new app. When the owner picks one ID, change both platforms' config together in one PR, and confirm the store records match before the first upload.
 
 ## Procedure
 1. **Confirm the names and identifiers** with the owner, in writing: display name, slug, iOS bundle ID, Android package, URL scheme. Replace all old identifiers in `app.json`, README, store checklist, auth and config files.
@@ -30,7 +32,9 @@ An Expo app is about to be registered in App Store Connect or Google Play Consol
 5. **Privacy policy URL:** a public HTTPS page that opens without login and at a stable address. The page must describe what real users' data the app collects today, and which features are switched off in the store build. Internal seed-data notes stay out of the user-facing policy, but the policy must still be accurate about real data. Legal review happens before publication.
 6. **Data safety (Play) and privacy labels (Apple):** answer them from the code and the policy, and make sure both match. Account data, health-related data, device data and location each need an answer.
 7. **Listing text and screenshots:** only show what the build does. Screenshots show no demo or synthetic labels on screen. Do not use a screenshot of a feature that is not in the build.
-8. **Report what is not verified:** no device run, no store submission, no live sign-in, no legal review.
+8. **Verify store access read-only before any upload.** Run the App Store Connect and Play checks in references/store-api-checks.md. Report the bundle IDs they return.
+9. **Build through EAS cloud** (references/eas-builds.md). Android builds need no local SDK. iOS needs the owner's one-time interactive credential setup on a Mac. Check the host and the Expo login before promising a build.
+10. **Report what is not verified:** no device run, no store submission, no live sign-in, no legal review.
 
 ## Pitfalls
 - **A reused internal name in the store listing** is visible to reviewers and to customers, and is hard to undo once the app is public.
@@ -39,7 +43,8 @@ An Expo app is about to be registered in App Store Connect or Google Play Consol
 - **A draft app in Play Console counts as registered,** but not as published. Do not describe it as live.
 - **Testing tracks come before public release.** TestFlight external testing and Play internal testing both need the privacy policy URL but skip the public listing review. Ship to testers that way while public-release items (account deletion, health wording, data forms) are finished.
 - **Account deletion is required when the app has accounts.** Both stores reject a build with no in-app way to start deletion. Confirm the control exists in the build before any submission.
-- **Apple access: use an App Store Connect API key with the App Manager role,** saved as a 600-mode key file. The owner creates it. Do not take the owner's Apple ID password, and do not create the app record or invites under the owner's name.
+- **Confirm the bundle ID in the App Store Connect record before building for iOS.** Read the General Information section of the record, not memory. Apple records can differ from the config by one word (for example `aarvascare` vs `aarvastech`), and the build then cannot be uploaded to that record.
+- **Apple access: use an App Store Connect API key with the App Manager role,** saved as a 600-mode key file. The owner creates it. Do not take the owner's Apple ID password, and do not create the app record or invites under the owner's name. If a private key or its contents appear in chat, treat the key as exposed: ask the owner to revoke and reissue it, and never repeat the contents.
 
 ## Play Console form answers (from screenshots)
 When the owner sends a Play Console screenshot and asks what to answer, reply with the answer only, in short lines, per question. Do not explain the process unless asked.
@@ -52,7 +57,7 @@ When the owner sends a Play Console screenshot and asks what to answer, reply wi
 - **Ads and marketing.** Answer 'No' to external marketing when no campaigns run outside the store. Update the answer before the first campaign.
 
 ## Publishing legal pages
-- Publish a draft legal page only with the review placeholders kept visible, or with the owner's written approval of each unverified statement. Removing the placeholders silently makes unverified claims (for example, governing law or liability limits) look approved.
+- Publish a draft legal page only with the review placeholders kept visible, or with the owner's written approval that names each unverified statement and each placeholder being removed. A general "it is fine" does not cover statements the owner has not read: list them and get a clear yes before removing the brackets. Removing the placeholders silently makes unverified claims (for example, governing law or liability limits) look approved.
 - Do not fill in an address, postcode or registered entity name from memory. Take it from the published company page or the owner, and say which source you used.
 
 ## Output format
