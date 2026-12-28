@@ -7,8 +7,9 @@ description: Use when administering Keycloak users, realms or themes.
 
 ## Procedure: admin commands
 
-1. Log in from inside the container, using the container's own environment variables so no password appears in the command line or the logs:
-   `docker exec <kc-container> sh -c '/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user "$KEYCLOAK_ADMIN" --password "$KEYCLOAK_ADMIN_PASSWORD"'`
+1. Log in from inside the container, using the container's own environment variables so no password appears in the command line or the logs. Run the login and every `kcadm.sh` command in the same `docker exec` call. A later call in a fresh exec fails with "Session has expired" because the login is not kept between calls:
+   `docker exec <kc-container> sh -c '/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user "$KEYCLOAK_ADMIN" --password "$KEYCLOAK_ADMIN_PASSWORD" && /opt/keycloak/bin/kcadm.sh get clients -r <realm> --fields clientId,redirectUris'`
+   Find the container's name with `docker ps`. Do not guess it.
 2. Create users with `create users -r <realm> -s username=<u> -s enabled=true -s emailVerified=true -s email=<e> -s firstName=<f> -s lastName=<l> -s 'attributes.<name>=["<value>"]'`. Create accounts without passwords. The owner sets each password with the owner's own script or `set-password`; never set or print one in chat.
 3. Assign the app's realm roles with `add-roles -r <realm> --uusername <u> --rolename <role>`, then read them back with `get-roles -r <realm> --uusername <u>`. The account must list the app role, not only `default-roles-<realm>`. Before assigning a role, grep the code that reads realm roles (for example a `has_role` helper or a role map in another app on the same server) to confirm the role grants nothing it should not. Assign only roles the app's role map names, and only after the owner has approved the change, because it alters token claims for live accounts.
 4. Verify with `get users -r <realm> -q username=<u> --fields username,enabled,requiredActions`. An empty `requiredActions` list is expected for a password-less account.
@@ -23,6 +24,13 @@ description: Use when administering Keycloak users, realms or themes.
 4. Render the sign-in page in a browser (Playwright), at phone and desktop widths. Check the title, the logo, the button, and the card's bounding box. Do not decide from the HTTP status.
 5. Check `docker logs <kc-container>` for `TemplateNotFoundException` and `ERROR` lines. Any hit means the page is broken even if the status is 200 or 500 on the first request.
 6. If anything fails, set `loginTheme` back to the previous theme name at once, then re-test.
+
+## Procedure: client redirect URIs for an app
+
+1. List the clients first, with `get clients -r <realm> --fields clientId,redirectUris,publicClient`. A realm may already hold a mobile client for the app's scheme. Reuse it instead of creating another.
+2. Each platform's app returns to its own scheme. The web client's list does not cover a mobile scheme, so a mobile sign-in fails with `invalid_redirect_uri` even when the web sign-in works.
+3. To add a URI, get the client ID, then `update clients/<id> -r <realm> -s 'redirectUris=[...]'` with every existing entry plus the new one. Read the list back. Replacing the list drops the existing entries.
+4. Check the endpoint without signing in: an authorization request with the new URI should redirect to the app scheme, and the old URI should return an error.
 
 ## Pitfalls
 
