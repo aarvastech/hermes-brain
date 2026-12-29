@@ -125,6 +125,7 @@ Use this before telling the user anything is done. Agents such as Claude Code re
 ## Status reporting
 
 - Say explicitly when nothing is running. A message that lists earlier work without saying it is finished reads as still in progress.
+- Before asking the owner to test on a device or to approve a change, run the same path yourself on the host and report the result: a headless sign-in, the built artifact's contents, and the server log. Ask the owner only for what the host cannot reach, and name that gap.
 - Name which checks ran: unit tests, the browser walkthrough, screenshots, and the live sign-in. A passing unit suite is not GUI validation. When the owner asks for GUI validation, run the browser walkthrough on the current build and quote its count.
 - Do not end a turn with "I'll report later" while a job you started is still running. Keep polling it until it exits, and report at each milestone with one line.
 - Lead with the verified result and its exact command or count. Put unverified claims after it, labelled as unverified.

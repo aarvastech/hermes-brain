@@ -15,4 +15,5 @@ Use this to test the identity-server half of a mobile sign-in (PKCE, custom URL 
 
 ## What the result does not prove
 - Whether the phone catches the redirect. Check the app's intent filter for the scheme in the built manifest (UTF-16 search, see eas-builds.md) and the on-device sign-in result.
+- A device that stays on the browser after the server login succeeded means the OS did not route the return to the app. That is a device routing problem, not an identity-server problem. Move the return to a verified App Link (references/android-app-links.md) instead of re-probing the server.
 - Whether the app's own discovery and token exchange work. Those run in the app, so only the device run covers them.
