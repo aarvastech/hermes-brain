@@ -54,14 +54,14 @@
     "first_seen_at": null,
     "last_patched_at": null,
     "last_reused_patch_generation": 0,
-    "last_used_at": null,
-    "last_viewed_at": null,
+    "last_used_at": "2026-12-31T08:34:19.119204+00:00",
+    "last_viewed_at": "2026-12-31T08:34:19.104922+00:00",
     "patch_count": 0,
     "patch_generation": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 0,
-    "view_count": 0
+    "use_count": 1,
+    "view_count": 1
   },
   "ai-feature-rollout": {
     "archived_at": "2026-12-14T21:16:36.330917+00:00",
@@ -309,15 +309,15 @@
     "created_by": "agent",
     "first_seen_at": null,
     "last_patched_at": "2026-12-29T06:41:19.808345+00:00",
-    "last_reused_patch_generation": 37,
-    "last_used_at": "2026-12-29T06:40:53.805527+00:00",
-    "last_viewed_at": "2026-12-29T06:40:53.796585+00:00",
+    "last_reused_patch_generation": 39,
+    "last_used_at": "2026-12-31T08:34:19.124075+00:00",
+    "last_viewed_at": "2026-12-31T08:34:19.112922+00:00",
     "patch_count": 39,
     "patch_generation": 39,
     "pinned": false,
     "state": "active",
-    "use_count": 25,
-    "view_count": 25
+    "use_count": 26,
+    "view_count": 26
   },
   "mobile-ui-review": {
     "archived_at": null,
@@ -421,15 +421,15 @@
     "created_by": "agent",
     "first_seen_at": null,
     "last_patched_at": "2026-12-29T06:41:20.463649+00:00",
-    "last_reused_patch_generation": 76,
-    "last_used_at": "2026-12-29T06:40:53.827869+00:00",
-    "last_viewed_at": "2026-12-29T06:40:53.811539+00:00",
+    "last_reused_patch_generation": 77,
+    "last_used_at": "2026-12-31T08:34:19.097443+00:00",
+    "last_viewed_at": "2026-12-31T08:34:19.082603+00:00",
     "patch_count": 77,
     "patch_generation": 77,
     "pinned": false,
     "state": "active",
-    "use_count": 69,
-    "view_count": 69
+    "use_count": 70,
+    "view_count": 70
   },
   "solution-architect": {
     "archived_at": null,
